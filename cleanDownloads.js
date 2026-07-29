@@ -26,12 +26,14 @@ for (const name of files) {
   }
 }
 
-const home = path(os.homedir());
+const home = os.homedir();
 
-const exists = (fs.existsSync(home));
+const imagesFolder = path.join(home,"Images");
+
+const exists = (fs.existsSync(imagesFolder));
 
 if(!exists){
 
-    fs.mkdirSync(home);
+    fs.mkdirSync(imageFolder);
 
 }
