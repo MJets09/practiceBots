@@ -64,3 +64,4 @@ console.log("Goodbye!");
 //card.price = number
 //isBelowTarget = boolean
 //answer = boolean
+
