@@ -64,10 +64,110 @@ const cards = [
   },
 ];
 
-const buyStack = [];
 
-for (const myCard of cards) {
-  if (myCard.price <= 10) {
-    buyStack.push(myCard);
-  }
+// const isCheap = (card) => {
+
+//   return card.price >= 10;
+
+// };
+
+// const buyThese = cards.filter(isCheap);
+
+// console.log(buyThese);
+
+const games = [
+  {
+    name: "Final Fantasy VII Rebirth",
+    score: 92,
+  },
+  {
+    name: "Pokemon Scarlet",
+    score: 72,
+  },
+  {
+    name: "Elden Ring",
+    score: 96,
+  },
+  {
+    name: "Dynasty Warriors",
+    score: 65,
+  },
+];
+
+const isHighlyRated = (game) => {
+
+  return game.score >= 90;
+
 }
+
+const mustPlay = games.filter(isHighlyRated);
+
+console.log(mustPlay);
+
+const players = [
+  {
+    name: "Steph",
+    points: 31,
+  },
+  {
+    name: "LeBron",
+    points: 24,
+  },
+  {
+    name: "Ant",
+    points: 35,
+  },
+  {
+    name: "Jokic",
+    points: 27,
+  },
+];
+
+const scoreThirty = (player) => {
+
+  return player.points >= 30;
+
+}
+
+const topScorers = players.filter(scoreThirty);
+
+console.log(topScorers)
+
+const myCards = [
+  { name: "Lightning Bolt", price: 1.25 },
+  { name: "Sol Ring", price: 1.5 },
+  { name: "Rhystic Study", price: 42 },
+];
+
+const getPrice = (card) => {
+
+  return card.price;
+
+}
+
+const doublePoints = (player) => {
+
+  return {name: player.name, points: player.points * 2}
+
+}
+
+const boostedPlayers = players.map(doublePoints);
+
+
+const products = [
+  { name: "Keyboard", price: 80 },
+  { name: "Mouse", price: 40 },
+  { name: "Monitor", price: 300 },
+];
+
+const applyDiscount = (product) => {
+
+  const discount = product.price * .25;
+
+  return {name: product.name, price: product.price - discount}
+
+}
+
+const salePrices = products.map(applyDiscount);
+
+console.log(salePrices);
