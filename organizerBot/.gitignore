@@ -1,0 +1,19 @@
+# Personal and test files
+/test/
+/private/
+/logs/
+*.log
+
+# Credentials and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# Operating system files
+Thumbs.db
+.DS_Store
