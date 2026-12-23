@@ -19,7 +19,21 @@ for (const file of files) {
 
   const sourcePath = path.join(folderPath, file);
   const destinationPath = path.join(folderPath, category, file);
+  const categoryPath = path.join(folderPath, category);
+  const folderExists = fs.existsSync(categoryPath);
 
-  console.log(sourcePath);
-  console.log(destinationPath);
+  if (fs.statSync(sourcePath).isDirectory()) {
+    continue;
+  }
+
+  if (!folderExists) {
+    fs.mkdirSync(categoryPath);
+  }
+
+  if (!fs.existsSync(destinationPath)) {
+    fs.renameSync(sourcePath, destinationPath);
+    console.log("File moved succesfully");
+  }
+
 }
+
